@@ -195,41 +195,195 @@ footer {
   background: #29247b;
 }
 
+.career-section {
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #dbe4f6;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc 58%, #eaf8ff);
+}
+
+.career-section h2 {
+  margin-bottom: 24px;
+  color: #1e1b4b;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: -0.04em;
+}
+
 .career-list {
+  --career-gap: 12px;
+  --career-marker-top: 34px;
+  --career-marker-offset: 23px;
   display: grid;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  background: #e2e8f0;
+  gap: var(--career-gap);
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
 }
 
 .career-card {
-  border-radius: 12px;
-  background: white;
+  position: relative;
+  min-width: 0;
+  border: 1px solid #dce5f4;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.career-card:not(:last-child)::before {
+  position: absolute;
+  top: var(--career-marker-top);
+  bottom: calc(-1 * (var(--career-marker-top) + var(--career-gap) + 2px));
+  left: calc(-1 * var(--career-marker-offset));
+  width: 2px;
+  background: #c7d2fe;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.career-card::after {
+  position: absolute;
+  top: var(--career-marker-top);
+  left: calc(-1 * var(--career-marker-offset));
+  width: 12px;
+  height: 12px;
+  border: 2px solid #6366f1;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.career-card:has(.career-button[aria-expanded="true"]) {
+  border-color: #a5b4fc;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.08);
+}
+
+.career-card:has(.career-button[aria-expanded="true"])::after {
+  background: #4f46e5;
+  box-shadow: 0 0 0 4px #e0e7ff;
 }
 
 .career-button {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 32px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
-  padding: 16px;
-  height: 100px;
+  min-height: 68px;
+  padding: 13px 18px;
   border: 0;
   border-radius: inherit;
   background: transparent;
-  color: inherit;
+  color: #1e1b4b;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-.career-button small {
-  display: block;
-  margin-top: 4px;
+.career-button:hover,
+.career-button[aria-expanded="true"] {
+  color: #4338ca;
+}
+
+.career-button:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 3px;
+}
+
+.career-title {
+  font-size: clamp(16px, 2.5vw, 20px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.career-period {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.career-toggle {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid #dce5f4;
+  border-radius: 50%;
+  color: #4338ca;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.career-toggle::before {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  content: "";
+}
+
+.career-button:hover .career-toggle {
+  background: #eef2ff;
+}
+
+.career-button[aria-expanded="true"] .career-toggle {
+  border-color: #4f46e5;
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.career-button[aria-expanded="true"] .career-toggle::before {
+  transform: translateY(2px) rotate(225deg);
 }
 
 .career-detail {
-  animation: intro-in 0.35s ease-out;
+  margin: 0 18px;
+  padding: 12px 0 16px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.career-detail p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .career-list {
+    --career-marker-top: 37px;
+    --career-marker-offset: 16px;
+    padding-left: 26px;
+  }
+
+  .career-button {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 5px 10px;
+    min-height: 74px;
+    padding: 11px 12px;
+  }
+
+  .career-period {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .career-toggle {
+    grid-area: 1 / 2 / 3;
+  }
+
+  .career-detail {
+    margin-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-toggle {
+    transition: none;
+  }
 }

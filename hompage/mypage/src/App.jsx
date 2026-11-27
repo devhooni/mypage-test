@@ -21,19 +21,19 @@ function App() {
     {
       id: 1,
       title: "KDMHS",
-      period: "2023-2025",
+      period: "2023 – 2025",
       detail: "Korean Digital Media High School",
     },
     {
       id: 2,
       title: "Deplois Inc.",
-      period: "2025-now",
+      period: "2025 – 현재",
       detail: "주식회사 디플로이즈 신사업개발부 소속입니다.",
     },
     {
       id: 3,
       title: "Hongik University",
-      period: "2026-now",
+      period: "2026 – 현재",
       detail: "홍익대 컴퓨터공학과 재학중입니다.",
     },
   ];
@@ -91,35 +91,35 @@ function App() {
       </section>
       <Detail></Detail>
 
-      <section>
-        <h2>Career</h2>
+      <section className="career-section" aria-labelledby="career-heading">
+        <h2 id="career-heading">Career</h2>
 
-        <div className="career-list">
+        <ol className="career-list" role="list">
           {careers.map(({ id, title, period, detail }) => {
             const isOpen = openCareer === id;
+            const detailId = `career-detail-${id}`;
 
             return (
-              <article className="career-card" key={id}>
+              <li className="career-card" key={id}>
                 <button
                   type="button"
                   className="career-button"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenCareer(isOpen ? null : id)}>
-                  {isOpen ? (
-                    <span className="career-detail">{detail}</span>
-                  ) : (
-                    <span>
-                      <strong>{title}</strong>
-                      <small>{period}</small>
-                    </span>
-                  )}
+                  aria-controls={detailId}
+                  onClick={() => setOpenCareer(isOpen ? null : id)}
+                >
+                  <strong className="career-title">{title}</strong>
+                  <span className="career-period">{period}</span>
+                  <span className="career-toggle" aria-hidden="true" />
                 </button>
-              </article>
+                <div className="career-detail" id={detailId} hidden={!isOpen}>
+                  <p>{detail}</p>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
-      <footer>© 2026 {name}. 나의 첫 React 홈페이지</footer>
       <footer>© 2026 {name}. 나의 첫 React 홈페이지</footer>
     </main>
   );
